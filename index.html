@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern To-Do Manager application for learning JavaScript concepts">
+    <title>To-Do Manager | Learn JS Promises, Async/Await & CRUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 To-Do Manager</h1>
+            <p>Manage tasks and users with modern JavaScript</p>
+        </header>
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <span id="totalTasks" class="stat-value">0</span>
+                <span class="stat-label">Total Tasks</span>
+            </div>
+            <div class="stat-card users">
+                <span id="totalUsers" class="stat-value">0</span>
+                <span class="stat-label">Total Users</span>
+            </div>
+            <div class="stat-card completed">
+                <span id="completedTasks" class="stat-value">0</span>
+                <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-card pending">
+                <span id="pendingTasks" class="stat-value">0</span>
+                <span class="stat-label">Pending</span>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <aside class="panel">
+                <div class="panel-header">
+                    <h2>👥 Users</h2>
+                    <button id="addUserBtn" class="btn btn-primary btn-sm">+ Add User</button>
+                </div>
+                <ul id="userList" class="user-list">
+                    <div class="loading"><div class="spinner"></div></div>
+                </ul>
+            </aside>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>📝 Tasks</h2>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="filter-btn btn btn-secondary btn-sm active" data-filter="all">All</button>
+                        <button class="filter-btn btn btn-secondary btn-sm" data-filter="pending">Pending</button>
+                        <button class="filter-btn btn btn-secondary btn-sm" data-filter="completed">Done</button>
+                        <button id="addTaskBtn" class="btn btn-primary btn-sm">+ Add Task</button>
+                    </div>
+                </div>
+                <ul id="taskList" class="task-list">
+                    <div class="loading"><div class="spinner"></div></div>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <div id="userModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="userForm">
+                <div class="form-group">
+                    <label for="userName">Full Name</label>
+                    <input type="text" id="userName" name="userName" class="form-control" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email Address</label>
+                    <input type="email" id="userEmail" name="userEmail" class="form-control" placeholder="Enter email address" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="taskModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Task</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskTitle">Task Title</label>
+                    <input type="text" id="taskTitle" name="taskTitle" class="form-control" placeholder="What needs to be done?" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskUserSelect">Assign To</label>
+                    <select id="taskUserSelect" name="taskUser" class="form-control" required>
+                        <option value="">Select User</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="utils.js"></script>
+    <script src="api.js"></script>
+    <script src="users.js"></script>
+    <script src="tasks.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
